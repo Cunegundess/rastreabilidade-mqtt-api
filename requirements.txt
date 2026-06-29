@@ -1,0 +1,8 @@
+Django>=5.0,<5.1
+django-ninja
+django-unfold
+paho-mqtt
+psycopg[binary]
+pytest
+pytest-django
+pytest-cov

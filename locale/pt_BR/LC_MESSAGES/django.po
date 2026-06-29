@@ -1,0 +1,129 @@
+# Translation file for Portuguese (Brazil)
+# Copyright (C) 2026 Lucas Cunegundes
+# This file is distributed under the same license as the TCC project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TCC Rastreabilidade 1.0\n"
+"Report-Msgid-Bugs-To: lucascsantana6@gmail.com\n"
+"POT-Creation-Date: 2026-06-28 22:04-0300\n"
+"PO-Revision-Date: 2026-06-28 22:05-0300\n"
+"Last-Translator: Lucas Cunegundes <lucascsantana6@gmail.com>\n"
+"Language-Team: Portuguese <LL@li.org>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: dashboard/templates/dashboard/index.html:4 templates/base.html:30
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: dashboard/templates/dashboard/index.html:4
+msgid "Rastreabilidade"
+msgstr "Rastreabilidade"
+
+#: dashboard/templates/dashboard/index.html:17
+msgid "Dashboard de Rastreabilidade"
+msgstr "Dashboard de Rastreabilidade"
+
+#: dashboard/templates/dashboard/index.html:20
+msgid "Comparação entre HTTP/REST e MQTT/Event-Driven"
+msgstr "Comparação entre HTTP/REST e MQTT/Event-Driven"
+
+#: dashboard/templates/dashboard/index.html:25
+msgid "Auto-refresh a cada 5s"
+msgstr "Auto-refresh a cada 5s"
+
+#: dashboard/templates/dashboard/index.html:35
+msgid "Total de Eventos"
+msgstr "Total de Eventos"
+
+#: dashboard/templates/dashboard/index.html:42
+msgid "HTTP/REST"
+msgstr "HTTP/REST"
+
+#: dashboard/templates/dashboard/index.html:49
+msgid "MQTT/Event-Driven"
+msgstr "MQTT/Event-Driven"
+
+#: dashboard/templates/dashboard/index.html:56
+msgid "Latência Média"
+msgstr "Latência Média"
+
+#: dashboard/templates/dashboard/index.html:68
+msgid "Eventos por Protocolo"
+msgstr "Eventos por Protocolo"
+
+#: dashboard/templates/dashboard/index.html:81
+msgid "Latência (ms)"
+msgstr "Latência (ms)"
+
+#: dashboard/templates/dashboard/index.html:94
+msgid "Duplicatas"
+msgstr "Duplicatas"
+
+#: dashboard/templates/dashboard/index.html:111
+msgid "Throughput (eventos/minuto)"
+msgstr "Throughput (eventos/minuto)"
+
+#: dashboard/templates/dashboard/index.html:129
+msgid "Eventos Recentes"
+msgstr "Eventos Recentes"
+
+#: dashboard/templates/dashboard/index.html:132
+msgid "Auto-refresh 5s"
+msgstr "Auto-refresh 5s"
+
+#: dashboard/templates/dashboard/index.html:141
+msgid "Tag EPC"
+msgstr "Tag EPC"
+
+#: dashboard/templates/dashboard/index.html:142
+msgid "Ativo"
+msgstr "Ativo"
+
+#: dashboard/templates/dashboard/index.html:143
+msgid "Local"
+msgstr "Local"
+
+#: dashboard/templates/dashboard/index.html:144
+msgid "Protocolo"
+msgstr "Protocolo"
+
+#: dashboard/templates/dashboard/index.html:145
+msgid "Latência"
+msgstr "Latência"
+
+#: dashboard/templates/dashboard/index.html:146
+msgid "Duplicata"
+msgstr "Duplicata"
+
+#: dashboard/templates/dashboard/index.html:147
+msgid "Recebido"
+msgstr "Recebido"
+
+#: dashboard/templates/dashboard/index.html:154
+msgid "Aguardando dados..."
+msgstr "Aguardando dados..."
+
+#: templates/base.html:8 templates/base.html:21
+msgid "Rastreabilidade TCC"
+msgstr "Rastreabilidade TCC"
+
+#: templates/base.html:35
+msgid "Admin"
+msgstr "Admin"
+
+#: templates/base.html:40
+msgid "API Docs"
+msgstr "API Docs"
+
+#: templates/base.html:74
+msgid "Comparação Experimental entre HTTP/REST e MQTT/Event-Driven em Sistemas de Rastreabilidade em Tempo Real"
+msgstr "Comparação Experimental entre HTTP/REST e MQTT/Event-Driven em Sistemas de Rastreabilidade em Tempo Real"
+
+#: templates/base.html:75
+msgid "TCC"
+msgstr "TCC"

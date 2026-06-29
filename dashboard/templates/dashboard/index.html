@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Dashboard" %} — {% trans "Rastreabilidade" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+  <!-- Page Heading -->
+  <div class="page-heading d-flex justify-content-between align-items-center">
+    <div>
+      <h1 class="mb-1">
+        <i class="bi bi-speedometer2" style="color:var(--accent);"></i>
+        {% trans "Dashboard de Rastreabilidade" %}
+      </h1>
+      <p class="subtitle mb-0">
+        {% trans "Comparação entre HTTP/REST e MQTT/Event-Driven" %}
+      </p>
+    </div>
+    <div>
+      <span class="badge badge-autorefresh">
+        <i class="bi bi-arrow-repeat"></i> {% trans "Auto-refresh a cada 5s" %}
+      </span>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="stat-card total">
+        <div class="stat-icon"><i class="bi bi-inbox"></i></div>
+        <div class="stat-label">{% trans "Total de Eventos" %}</div>
+        <div class="stat-value" id="totalEvents">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card http">
+        <div class="stat-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+        <div class="stat-label">{% trans "HTTP/REST" %}</div>
+        <div class="stat-value" id="httpEvents">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card mqtt">
+        <div class="stat-icon"><i class="bi bi-broadcast"></i></div>
+        <div class="stat-label">{% trans "MQTT/Event-Driven" %}</div>
+        <div class="stat-value" id="mqttEvents">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card latency">
+        <div class="stat-icon"><i class="bi bi-clock-history"></i></div>
+        <div class="stat-label">{% trans "Latência Média" %}</div>
+        <div class="stat-value" id="avgLatency">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row 1 -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card-dashboard">
+        <div class="card-header">
+          <i class="bi bi-bar-chart-fill" style="color:var(--accent);"></i>
+          {% trans "Eventos por Protocolo" %}
+        </div>
+        <div class="card-body">
+          <div class="chart-wrapper">
+            <canvas id="protocolChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card-dashboard">
+        <div class="card-header">
+          <i class="bi bi-speedometer" style="color:var(--accent);"></i>
+          {% trans "Latência (ms)" %}
+        </div>
+        <div class="card-body">
+          <div class="chart-wrapper">
+            <canvas id="latencyChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card-dashboard">
+        <div class="card-header">
+          <i class="bi bi-pie-chart-fill" style="color:var(--accent);"></i>
+          {% trans "Duplicatas" %}
+        </div>
+        <div class="card-body">
+          <div class="chart-wrapper">
+            <canvas id="duplicateChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="row g-3 mb-4">
+    <div class="col-12">
+      <div class="card-dashboard">
+        <div class="card-header">
+          <i class="bi bi-graph-up-arrow" style="color:var(--accent);"></i>
+          {% trans "Throughput (eventos/minuto)" %}
+        </div>
+        <div class="card-body">
+          <div class="chart-wrapper">
+            <canvas id="timelineChart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Events Table with Filters + Pagination -->
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card-dashboard">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span>
+            <i class="bi bi-table" style="color:var(--accent);"></i>
+            {% trans "Eventos Recentes" %}
+            <span class="badge badge-autorefresh ms-2" id="eventCount">0</span>
+          </span>
+          <span class="badge badge-autorefresh">
+            <i class="bi bi-arrow-repeat"></i> {% trans "Auto-refresh 5s" %}
+          </span>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filterProtocol">{% trans "Protocolo" %}</label>
+            <select id="filterProtocol" class="filter-select">
+              <option value="">{% trans "Todos" %}</option>
+              <option value="HTTP">HTTP/REST</option>
+              <option value="MQTT">MQTT</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterDuplicate">{% trans "Duplicata" %}</label>
+            <select id="filterDuplicate" class="filter-select">
+              <option value="">{% trans "Todos" %}</option>
+              <option value="nao">{% trans "Não" %}</option>
+              <option value="sim">{% trans "Sim" %}</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterLocation">{% trans "Local" %}</label>
+            <select id="filterLocation" class="filter-select">
+              <option value="">{% trans "Todos" %}</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterPageSize">{% trans "Por página" %}</label>
+            <select id="filterPageSize" class="filter-select" style="width:90px;">
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+          <button class="filter-btn" id="filterApplyBtn" title="{% trans "Aplicar filtros" %}">
+            <i class="bi bi-funnel"></i>
+          </button>
+          <button class="filter-btn filter-btn-clear" id="filterClearBtn" title="{% trans "Limpar filtros" %}">
+            <i class="bi bi-x-circle"></i>
+          </button>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table-dashboard table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>{% trans "Tag EPC" %}</th>
+                  <th>{% trans "Ativo" %}</th>
+                  <th>{% trans "Local" %}</th>
+                  <th>{% trans "Protocolo" %}</th>
+                  <th>{% trans "Latência" %}</th>
+                  <th>{% trans "Duplicata" %}</th>
+                  <th>{% trans "Recebido" %}</th>
+                </tr>
+              </thead>
+              <tbody id="recentTableBody">
+                <tr>
+                  <td colspan="8" class="text-center text-muted py-4">
+                    <i class="bi bi-hourglass-split me-2"></i>
+                    {% trans "Aguardando dados..." %}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-bar" id="paginationBar" style="display:none;">
+          <div class="pagination-info">
+            {% trans "Página" %} <span id="currentPage">1</span> / <span id="totalPages">1</span>
+            &mdash; <span id="totalEventsLabel">0</span> {% trans "eventos" %}
+          </div>
+          <div class="pagination-controls">
+            <button class="page-btn" id="prevPageBtn" disabled>
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <div class="page-numbers" id="pageNumbers"></div>
+            <button class="page-btn" id="nextPageBtn" disabled>
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{% static 'dashboard/js/charts.js' %}"></script>
+{% endblock %}
