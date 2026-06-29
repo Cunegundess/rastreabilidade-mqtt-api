@@ -232,7 +232,3 @@ rastreabilidade-tcc/
 ├── requirements.txt
 └── setup.cfg
 ```
-
-## Sugestão de Nome do Repositório
-
-**`rastreabilidade-tcc`**
